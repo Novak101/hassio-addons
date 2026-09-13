@@ -38,6 +38,12 @@ FROM $BUILD_FROM
 
 WORKDIR /app
 
+# tailscale CLI only (not tailscaled) -- with host_network: true this container
+# shares the host's network namespace, so it talks to the HOST's already-running
+# tailscaled over its local API to fetch a cert for the host's own identity.
+# We never start a second tailscaled in here.
+RUN apk --no-cache add tailscale
+
 RUN mkdir -p /app/core
 COPY --from=builder /donetick /app/core/donetick
 COPY --from=builder /usr/src/app/config /app/core/config
