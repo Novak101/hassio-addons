@@ -52,26 +52,6 @@ export DT_SCHEDULER_JOBS_DUE_JOB=$(bashio::config 'scheduler_jobs_due_job')
 export DT_SCHEDULER_JOBS_OVERDUE_JOB=$(bashio::config 'scheduler_jobs_overdue_job')
 export DT_SCHEDULER_JOBS_PRE_DUE_JOB=$(bashio::config 'scheduler_jobs_pre_due_job')
 
-# HTTPS via Tailscale cert. Runs on every start -- `tailscale cert` is a safe
-# no-op if the existing cert is still valid, and renews it if it's close to
-# expiry, so this doubles as the renewal mechanism. Requires host_network: true
-# so this container can reach the HOST's own tailscaled over its local API --
-# `tailscale cert` must run from the machine that owns the hostname's identity,
-# it can't be issued by a peer. Falls back to plain HTTP on any failure rather
-# than blocking startup -- a broken cert fetch should not take the whole add-on
-# down (see the Tailscale Services incident this replaced).
-if bashio::config.true 'enable_https'; then
-    DT_TAILSCALE_HOSTNAME=$(bashio::config 'tailscale_hostname')
-    bashio::log.info "Fetching/renewing Tailscale cert for ${DT_TAILSCALE_HOSTNAME}..."
-    if tailscale cert --cert-file /data/donetick.crt --key-file /data/donetick.key "${DT_TAILSCALE_HOSTNAME}"; then
-        export DT_SERVER_CERT_FILE=/data/donetick.crt
-        export DT_SERVER_KEY_FILE=/data/donetick.key
-        bashio::log.info "HTTPS enabled, serving as https://${DT_TAILSCALE_HOSTNAME}:2021"
-    else
-        bashio::log.warning "tailscale cert failed -- falling back to plain HTTP. Check that HTTPS certificates are enabled for your tailnet (DNS page of the admin console) and that this device's Tailscale connection is up."
-    fi
-fi
-
 #
 # Start donetick backend and save PID 
 bashio::log.info "Starting Donetick backend..."

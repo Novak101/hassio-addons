@@ -1,6 +1,6 @@
 # https://developers.home-assistant.io/docs/add-ons/configuration#add-on-config
 name: Donetick Addon
-version: "0.1.76-15"
+version: "0.1.76-14"
 slug: donetick
 description: Simplify Tasks & Chores, Together.
 url: "https://github.com/Novak101/hassio-addons/tree/main/donetick"
@@ -8,7 +8,6 @@ arch:
   - aarch64
   - amd64
 init: false
-host_network: true
 map:
   - type: data
     read_only: False
@@ -16,7 +15,10 @@ map:
 environment:
   DT_SQLITE_PATH: /data/donetick.db
   DT_ENV: selfhosted
-webui: http://[HOST]:2021
+ports:
+  80/tcp: 8005
+  2021/tcp: 2021
+webui: http://[HOST]:[PORT:2021]
 # image intentionally omitted so Supervisor builds locally from this
 # Dockerfile instead of pulling the upstream prebuilt image, which doesn't
 # have the storage_type fix below baked in.
@@ -52,8 +54,6 @@ options:
   scheduler_jobs_due_job: "30m"
   scheduler_jobs_overdue_job: "3h"
   scheduler_jobs_pre_due_job: "3h"
-  enable_https: false
-  tailscale_hostname: "homeassistant.tail43c002.ts.net"
 
 
 
@@ -97,7 +97,3 @@ schema:
   scheduler_jobs_due_job: "str?"
   scheduler_jobs_overdue_job: "str?"
   scheduler_jobs_pre_due_job: "str?"
-
-  # HTTPS via Tailscale cert
-  enable_https: "bool?"
-  tailscale_hostname: "str?"
