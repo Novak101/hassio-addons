@@ -1,6 +1,6 @@
 # https://developers.home-assistant.io/docs/add-ons/configuration#add-on-config
 name: Donetick Addon
-version: "0.1.76-15"
+version: "0.1.76-16"
 slug: donetick
 description: Simplify Tasks & Chores, Together.
 url: "https://github.com/Novak101/hassio-addons/tree/main/donetick"
@@ -16,7 +16,7 @@ map:
 environment:
   DT_SQLITE_PATH: /data/donetick.db
   DT_ENV: selfhosted
-webui: http://[HOST]:2021
+webui: http://[HOST]:[PORT:2021]
 # image intentionally omitted so Supervisor builds locally from this
 # Dockerfile instead of pulling the upstream prebuilt image, which doesn't
 # have the storage_type fix below baked in.
