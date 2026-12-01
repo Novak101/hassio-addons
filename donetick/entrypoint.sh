@@ -40,8 +40,9 @@ export DT_EMAIL_EMAIL=$(bashio::config 'email_email')
 export DT_EMAIL_APP_HOST=$(bashio::config 'email_appHost')
 
 
-#Server settings 
+#Server settings
 
+export DT_SERVER_PUBLIC_HOST=$(bashio::config 'server_public_host')
 export DT_SERVER_READ_TIMEOUT=$(bashio::config 'server_read_timeout')
 export DT_SERVER_WRITE_TIMEOUT=$(bashio::config 'server_write_timeout')
 export DT_SERVER_RATE_PERIOD=$(bashio::config 'server_rate_period')
